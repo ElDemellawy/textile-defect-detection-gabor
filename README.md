@@ -20,19 +20,42 @@
 
 ---
 
+## Pipeline at a glance
+
+![Pipeline stages on a synthetic textile with a dark hole defect](smoke_test_output/smoke_test_result.png)
+
+*Smoke test on a synthetic textile: original image → normalised image → optimal Gabor response → h-domes → binary defect mask.*
+
+---
+
+## Results
+
+Results from running the detector on the [Mendeley textile defect dataset](https://data.mendeley.com/datasets/663j22s43c/3):
+
+| Defect type | Defective images detected | False alarms on defect-free images* |
+|---|---|---|
+| Hole | **269 / 281 (95.7 %)** | 548 / 774 |
+| Stain | **398 / 398 (100 %)** | 150 / 284 |
+
+\* Counted over the defect-free images included in the saved logs.
+
+The detection rate is high, but so is the false-alarm rate: many defect-free images also produce h-domes above the adaptive threshold.
+
+---
+
 ## Project Structure
 
 ```
-DataSet/
-├── Main.py                   # Full pipeline — run this
-├── README.md                 # This file
-├── defective/                # Defective images used for testing
-├── defect_free/              # Defect-free images used for testing
-├── output/                   # Output visualisations (generated at runtime)
-├── results_hole.txt          # Saved terminal output for the hole-defect run
-├── results_stain.txt         # Saved terminal output for the stain-defect run
-└── venv/                     # Python virtual environment
+├── Main.py                              # Full pipeline: run this
+├── README.md                            # This file
+├── CV_Assignment3_Eldemellawy_v2.pdf    # Written report
+├── results_hole.txt                     # Console output of the hole-defect run
+├── results_stain.txt                    # Console output of the stain-defect run
+└── smoke_test_output/
+    └── smoke_test_result.png            # Output of the synthetic smoke test
 ```
+
+The dataset images are not included. Download them from the link under *Datasets Used*. Output visualisations are written to the output directory you pass to `Main.py`.
 
 ### What the result files contain
 
@@ -72,7 +95,7 @@ Adaptive h = MAD of the feature image — no manual threshold required.
 cd /path/to/DataSet
 python3 -m venv venv
 source venv/bin/activate
-pip install numpy opencv-python matplotlib scikit-image
+pip install numpy opencv-python matplotlib
 ```
 
 ### Run on your dataset
@@ -106,25 +129,12 @@ Generates a synthetic textile image with a dark defect and saves the result to `
 
 ## Dependencies
 
-Library
-Version
-Purpose
-
-Python
-≥ 3.10
-Language
-
-NumPy
-≥ 1.24
-Array operations, filter math
-
-OpenCV
-≥ 4.8
-Convolution, morphology, I/O
-
-Matplotlib
-≥ 3.7
-Result visualisation
+| Library | Version | Purpose |
+|---|---|---|
+| Python | ≥ 3.10 | Language |
+| NumPy | ≥ 1.24 | Array operations, filter math |
+| OpenCV | ≥ 4.8 | Convolution, morphology, I/O |
+| Matplotlib | ≥ 3.7 | Result visualisation |
 
 > **Note:** Morphological grayscale reconstruction is hand-coded (iterative geodesic dilation).
 > `skimage.morphology.reconstruction` is deliberately not used, in accordance with the
